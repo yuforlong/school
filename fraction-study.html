@@ -1,0 +1,201 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="三年级分数学习空间。动手涂色、比分数、算剩余和补全遮挡。"><title>分数实验室 · 三年级数学</title><style>
+:root{color-scheme:light;--ink:#20213d;--muted:#554f6e;--purple:#49329a;--line:#e2dced;--paper:#fcfaf6;--peach:#ffca69;--soft:#f0eafb;--mint:#e3f4ef;--green:#135d4a}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.65}.shell{width:min(1120px,calc(100% - 44px));margin-inline:auto}header{border-bottom:1px solid var(--line);background:#fff}.mast{height:68px;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;display:flex;gap:12px;align-items:center}.brand-icon{width:25px;height:25px;border-radius:50%;background:conic-gradient(var(--peach) 25%,var(--purple) 25%);outline:2px solid #fff;box-shadow:0 0 0 1px var(--purple)}.level{color:var(--muted);font-weight:650;font-size:14px}.hero{isolation:isolate;overflow:hidden;min-height:265px;margin:28px 0 25px;padding:38px clamp(24px,5vw,62px);border-radius:28px;background:#e9e2fa;display:grid;grid-template-columns:1fr 300px;align-items:center;gap:20px}.eyebrow{font-weight:750;color:var(--purple);margin:0}.hero h1{font-size:clamp(2.5rem,6vw,4.6rem);letter-spacing:-.065em;margin:.1em 0;line-height:1.12}.hero p:last-child{margin:16px 0 0}.hero-art{height:190px;position:relative;display:grid;place-items:center}.hero-art::before{content:"";position:absolute;inset:-39% -10%;background:radial-gradient(ellipse at center,#fff7 0,#fff0 66%);z-index:-1}.hero-pie{width:183px;aspect-ratio:1;border-radius:50%;border:4px solid #fff;background:conic-gradient(from 0deg,#ffd183 0 25%,#9176dd 25% 50%,#7456c7 50% 75%,#5a3eaf 75%);box-shadow:0 10px 0 #c2afd9,0 21px 30px #48377225;position:relative}.hero-pie:after,.hero-pie:before{content:"";position:absolute;background:white;inset:calc(50% - 1.5px) 0}.hero-pie:after{transform:rotate(90deg)}.hero-f{position:absolute;right:8px;bottom:0;background:#fff;border-radius:16px;padding:6px 19px;color:var(--purple);transform:rotate(9deg);font-size:1.4rem;line-height:1.3;box-shadow:0 8px 25px #48377225}.hero-f strong{display:block}.hero-f strong+strong{border-top:2px solid var(--purple)}.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:8px;background:#f2eef7;border:1px solid var(--line);border-radius:17px;margin-bottom:20px}.tabs button{flex:1;color:var(--muted);white-space:nowrap;background:transparent;border:0}.tabs button[aria-current=true]{background:var(--purple);color:white}.work{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(230px,1fr);gap:22px}.work[hidden],[hidden]{display:none!important}.lab,aside{border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,30px);background:white;min-width:0}aside{background:#fbf9ff;align-self:start}h2,h3{line-height:1.3;margin:0 0 12px}h2{font-size:clamp(1.35rem,3vw,1.85rem)}h3{font-size:1.18rem}p{margin:0 0 14px}button,select{font:inherit}button{cursor:pointer;font-weight:720;border:1px solid transparent;border-radius:11px;min-height:43px;padding:7px 13px;color:var(--ink);background:var(--soft)}button:hover{filter:brightness(.96)}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #bc841e;outline-offset:3px}.controls,.presets,.part-buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.controls{margin:12px 0}.part-buttons{justify-content:center}.part-buttons button{min-width:44px}.part-buttons button[aria-pressed=true],.outline[aria-pressed=true],.choice-row button[aria-pressed=true]{background:var(--purple);color:white}.outline{border-color:#d9cbed;background:#fff;color:var(--purple)}.primary{background:var(--purple);color:white;margin-top:12px}select{margin:0 3px;border:1px solid #c7bbde;border-radius:8px;padding:6px 9px;background:#fff;color:var(--ink);max-width:100%}.paint-stage{display:grid;place-items:center;min-height:247px;background:#f9f6ff;border-radius:16px;margin:15px 0;padding:18px}.paint-stage canvas{width:min(100%,226px);height:auto;cursor:pointer}.bar{width:100%;display:grid;border:1px solid #b4a6c8;border-radius:7px;overflow:hidden;margin:9px 0;min-height:40px}.bar span,.bar button{border:0;border-radius:0;min-width:0;min-height:42px;background:#f4f0fb;padding:0}.bar>*+*{border-left:1px solid #b4a6c8!important}.bar .on,.bar button[aria-pressed=true]{background:#8770d5;color:white}.bar .extra{background:#ffd17d}.bar .removed{background:repeating-linear-gradient(135deg,#f2e8fc,#f2e8fc 6px,#cfbdea 6px,#cfbdea 8px)}.rule,.feedback{background:var(--mint);color:var(--green);padding:13px 15px;border-radius:13px;margin:14px 0}.feedback[data-correct=false]{background:#fff1d8;color:#754005}.value{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:var(--purple);font-size:2rem;font-weight:800;line-height:1.12}.op-value{margin:15px 0}.frac{display:inline-grid;line-height:1.13;text-align:center;min-width:1.1em;font-variant-numeric:tabular-nums;vertical-align:middle}.frac>*{padding:.05em .18em}.frac>*+*{border-top:2px solid currentColor}.unequal{display:grid;grid-template-columns:1fr 1.5fr 2.5fr;height:30px;border:1px solid #675282;margin:8px 0}.unequal i+i{border-left:1px solid #675282}.unequal i:first-child{background:#8770d5}details{padding-top:10px;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:700;margin-bottom:10px}.bar-caption{margin-top:16px;font-weight:700}.compare-row{margin:14px 0}.compare-row label{display:inline-block;margin-right:6px}.group-grid{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.group{background:var(--soft);border:1px solid #b4a6c8;border-radius:11px;min-width:46px;min-height:56px;padding:8px;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;color:var(--purple)}.group.chosen{background:#dfd3ff;border-color:#7652c6}.group.cover{background:repeating-linear-gradient(135deg,#665290,#665290 6px,#725f9d 6px,#725f9d 11px);color:#fff}.bead{width:10px;height:10px;background:#775ac6;border-radius:50%;display:block}.group.chosen .bead{background:#49329a}.options{display:grid;gap:8px}.options button{text-align:left}.options button[aria-pressed=true]{outline:2px solid var(--purple)}.quiz-progress{color:var(--muted);font-weight:650}footer{margin:28px 3px;color:var(--muted);font-size:14px}ol{padding-left:22px}.fit{min-width:0}@media(max-width:760px){.hero{grid-template-columns:1fr 130px;min-height:180px}.hero-art{height:132px}.hero-pie{width:112px}.hero-f{font-size:1rem;padding:4px 10px}.work{grid-template-columns:1fr}.shell{width:calc(100% - 28px)}}@media(max-width:420px){.hero{grid-template-columns:1fr 74px;gap:7px;padding:18px}.hero-art{height:84px}.hero-pie{width:68px}.hero-f{right:-6px;bottom:0}.tabs button{padding-inline:7px}.controls label{font-size:14px}.group{min-width:35px}}
+
+</style></head>
+<body><header><div class="shell mast"><div class="brand"><span class="brand-icon" aria-hidden="true"></span>分数实验室</div><span class="level">三年级数学</span></div></header>
+<main class="shell"><section class="hero"><div><p class="eyebrow">分数的初步认识</p><h1>一份有多大？</h1><p>把一个整体分一分、涂一涂，再看看分数怎么比、怎么算。</p></div><div class="hero-art" aria-hidden="true"><div class="hero-pie"></div><div class="hero-f"><strong>3</strong><strong>4</strong></div></div></section>
+<nav class="tabs" aria-label="学习主题"><button data-panel="paint" aria-current="true">认识分数</button><button data-panel="compare">比大小</button><button data-panel="operate">加减与剩余</button><button data-panel="groups">分组与遮挡</button><button data-panel="quiz">练习挑战</button></nav>
+<section class="work" id="paint"><div class="lab"><h2>点一点，给等份涂色</h2><p>先选把整体分成几份，再点下面的小块。</p><div class="controls"><label>平均分成 <select id="part"></select> 份</label><label>图形 <select id="shape"><option value="circle">圆形</option><option value="bar">长方形</option></select></label><button id="clear" class="outline">清空涂色</button></div><div id="paint-stage" class="paint-stage"></div><div id="part-buttons" class="part-buttons" aria-label="逐份涂色"></div></div><aside><h3>我涂了多少？</h3><div id="paint-value" class="value" aria-live="polite"></div><p id="paint-read"></p><div class="rule">分母在下，写平均分了几份。分子在上，写取了几份。</div><details><summary>切了三块，就能写三分之一吗？</summary><div class="unequal" aria-hidden="true"><i></i><i></i><i></i></div><p>要先看三块是否一样大。右边两条分界把长方形切成了三个大小不同的部分，不能直接数出“三分之一”。</p></details></aside></section>
+<section class="work" id="compare" hidden><div class="lab"><h2>把两个整体对齐比</h2><p>两条分数条一样长。调一调分子和分母，再猜大小。</p><div class="presets"><button id="same-den" class="outline">同分母例题</button><button id="unit" class="outline">分子都是 1</button><button id="half" class="outline">都是一半</button></div><div id="compare-bars"></div><div class="controls choice-row" id="compare-choices" aria-label="选择比较符号"><button data-sign="&lt;">&lt;</button><button data-sign="=">=</button><button data-sign="&gt;">&gt;</button></div><p id="compare-result" class="feedback" aria-live="polite">先选一个比较符号。</p></div><aside><h3>先看每一份的大小</h3><div class="rule">分母相同，每份一样大，取的份数越多，分数越大。</div><p>分子都是 1，分得越多，每份越小。</p><details><summary>两个饼都吃了 1/2，吃得一样多吗？</summary><p>要知道原来的饼是不是一样大。分数可以一样，吃掉的实际大小却可能不同。</p></details></aside></section>
+<section class="work" id="operate" hidden><div class="lab"><h2>看分数条加减</h2><p>改一改数字，看看分母为什么留在原处。</p><div class="controls"><label>运算 <select id="op"><option value="+">同分母加法</option><option value="-">同分母减法</option><option value="one">从 1 里减</option></select></label><label>分母 <select id="op-den"></select></label><label id="op-left">原来／第一部分 <select id="op-a"></select></label><label>再加／去掉 <select id="op-b"></select></label></div><div id="operate-stage"></div><button id="op-show" class="primary">看算式和结果</button><div id="op-result" class="value op-value" aria-live="polite" hidden></div></div><aside><h3>每小格的大小没变</h3><div class="rule">同分母加减，只加减分子。分母表示整体一共分成几份，保持原样。</div><p>从 1 里减时，先把整个 1 写成与要减的分数分母相同的分数。例：1 = 5/5。</p><p>本实验的加法限于合计不超过 1，减法不出现负数。</p></aside></section>
+<section class="work" id="groups" hidden><div class="lab"><h2>先看一组有几个</h2><div class="presets"><button id="group-forward" class="outline" aria-pressed="true">已知总数</button><button id="group-back" class="outline" aria-pressed="false">遮挡题</button></div><div id="group-stage"></div></div><aside><h3>先问「它」指谁</h3><div class="rule">求有几个：先用总数 ÷ 分母，算每份几个，再 × 分子。</div><p>图被盖住时，先把看得见的数量和看得见的份数配起来，再求每份和盖住的数量。</p><details><summary>拿走一些以后，整体变了吗？</summary><p>「剩下的 2/4」以剩下的数量为整体。10 朵花拿走 2 朵，剩下的 2/4 是 8 ÷ 4 × 2 = 4（朵）。</p></details></aside></section>
+<section class="work" id="quiz" hidden><div class="lab"><h2>练习挑战</h2><div id="quiz-stage"></div></div><aside><h3>遇到难题先问三件事</h3><ol><li>把谁当作一个整体？</li><li>平均分了几份，取了几份？</li><li>题目问的是几分之几，还是有几个？</li></ol></aside></section>
+<footer>题型来自人教版《王朝霞单元活页卷》分数专题和你提供的图例。北师版上册认识小数中的元、角、分，可用来理解十等分和百等分。</footer>
+</main><script>
+"use strict";
+const byId = id => document.getElementById(id);
+const numbers = (start, end) => Array.from({length:end-start+1}, (_,i)=>i+start);
+const cn = ["零","一","二","三","四","五","六","七","八","九","十","十一","十二"];
+const fraction = (n,d) => '<span class="frac" aria-label="'+cn[d]+'分之'+cn[n]+'"><span>'+n+'</span><span>'+d+'</span></span>';
+function fillSelect(el, start, end, value) {
+  const chosen=Math.max(start,Math.min(end,value));
+  el.replaceChildren(...numbers(start,end).map(n=>new Option(n,n,false,n===chosen)));
+}
+function bar(den,type,label) {
+  return '<div class="bar" role="img" aria-label="'+label+'" style="grid-template-columns:repeat('+den+',1fr)">'+numbers(0,den-1).map(i=>'<span class="'+type(i)+'"></span>').join("")+'</div>';
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".tabs button").forEach(other=>other.setAttribute("aria-current",String(other===b)));
+  document.querySelectorAll(".work").forEach(p=>p.hidden=p.id!==b.dataset.panel);
+}));
+
+const part=byId("part"), shape=byId("shape"), stage=byId("paint-stage");
+const selected=new Set([0,1,2]);
+fillSelect(part,2,12,4);
+function togglePart(i) {
+  if(selected.has(i)) selected.delete(i);
+  else selected.add(i);
+  paint();
+}
+function drawPie(canvas, den) {
+  const g=canvas.getContext("2d");
+  g.clearRect(0,0,240,240);
+  for(const i of numbers(0,den-1)) {
+    g.beginPath();g.moveTo(120,120);
+    g.arc(120,120,107,(i/den)*Math.PI*2-Math.PI/2,((i+1)/den)*Math.PI*2-Math.PI/2);
+    g.closePath();g.fillStyle=selected.has(i)?"#8264cf":"#ebe3ff";g.fill();
+    g.lineWidth=2;g.strokeStyle="#6146a7";g.stroke();
+  }
+}
+function paint() {
+  const d=+part.value, n=selected.size, focus=document.activeElement?.dataset.part;
+  const controls=byId("part-buttons");
+  controls.innerHTML=numbers(0,d-1).map(i=>'<button type="button" data-part="'+i+'" aria-pressed="'+selected.has(i)+'" aria-label="第 '+(i+1)+' 份">'+(i+1)+'</button>').join("");
+  controls.querySelectorAll("button").forEach(b=>b.onclick=()=>togglePart(+b.dataset.part));
+  if(shape.value==="circle") {
+    stage.innerHTML='<canvas width="240" height="240" role="img" aria-label="圆被平均分成 '+d+' 份，已涂 '+n+' 份"></canvas>';
+    const canvas=stage.firstElementChild;
+    drawPie(canvas,d);
+    canvas.onclick=e=>{
+      const b=canvas.getBoundingClientRect(), x=(e.clientX-b.left)*240/b.width-120, y=(e.clientY-b.top)*240/b.height-120;
+      if(Math.hypot(x,y)<=107) {
+        const turn=(Math.atan2(y,x)+Math.PI/2+Math.PI*2)%(Math.PI*2);
+        togglePart(Math.floor(turn/(Math.PI*2)*d));
+      }
+    };
+  } else {
+    stage.innerHTML='<div class="bar" style="grid-template-columns:repeat('+d+',1fr)">'+numbers(0,d-1).map(i=>'<button data-part="'+i+'" aria-pressed="'+selected.has(i)+'" aria-label="第 '+(i+1)+' 格"></button>').join("")+'</div>';
+    stage.querySelectorAll("button").forEach(b=>b.onclick=()=>togglePart(+b.dataset.part));
+  }
+  byId("paint-value").innerHTML=fraction(n,d);
+  byId("paint-read").textContent=cn[d]+"分之"+cn[n]+"。平均分成 "+d+" 份，涂了 "+n+" 份。"+(n===d?"全部涂满，等于 1。":"");
+  if(focus!==undefined) controls.querySelector('[data-part="'+focus+'"]')?.focus();
+}
+part.onchange=()=>{selected.clear();paint()};
+shape.onchange=paint;
+byId("clear").onclick=()=>{selected.clear();paint()};
+paint();
+
+const compareBars=byId("compare-bars");
+let comparisons=[[2,6],[5,6]];
+function compare() {
+  compareBars.innerHTML=comparisons.map(([n,d],i)=>'<div class="compare-row"><strong>'+(i===0?"左边":"右边")+'</strong> <label>分子 <select data-side="'+i+'" data-field="0"></select></label><label>分母 <select data-side="'+i+'" data-field="1"></select></label> '+fraction(n,d)+bar(d,k=>k<n?"on":"",d+" 份涂了 "+n+" 份")+'</div>').join("");
+  compareBars.querySelectorAll("select").forEach(el=>{
+    const side=+el.dataset.side, field=+el.dataset.field;
+    fillSelect(el,field===0?0:2,field===0?comparisons[side][1]:12,comparisons[side][field]);
+    el.onchange=()=>{
+      comparisons[side][field]=+el.value;
+      comparisons[side][0]=Math.min(...comparisons[side]);
+      compare();
+      compareBars.querySelector('[data-side="'+side+'"][data-field="'+field+'"]').focus();
+    };
+  });
+  byId("compare-result").textContent="先选一个比较符号。";
+  delete byId("compare-result").dataset.correct;
+  document.querySelectorAll("[data-sign]").forEach(b=>b.setAttribute("aria-pressed","false"));
+}
+for(const [id,pair] of Object.entries({"same-den":[[2,6],[5,6]],unit:[[1,3],[1,5]],half:[[1,2],[2,4]]})) byId(id).onclick=()=>{comparisons=pair.map(f=>[...f]);compare()};
+document.querySelectorAll("[data-sign]").forEach(b=>b.onclick=()=>{
+  const [[a,d],[c,e]]=comparisons;
+  const delta=a*e-c*d, right=delta===0?"=":delta>0?">":"<";
+  const reason=d===e?"每小份一样大，比较涂了几份。":a===1&&c===1?"都只取 1 份，切得越多，每份越小。":"两条整体一样长，对齐左端，看涂色到达的位置。";
+  const f=byId("compare-result");
+  document.querySelectorAll("[data-sign]").forEach(other=>other.setAttribute("aria-pressed",String(other===b)));
+  f.dataset.correct=String(b.dataset.sign===right);
+  f.textContent=(b.dataset.sign===right?"答对了！":"再看看，两边的关系是 "+right+"。")+reason;
+});
+compare();
+
+const op=byId("op"), od=byId("op-den"), oa=byId("op-a"), ob=byId("op-b");
+fillSelect(od,2,12,5);fillSelect(oa,0,5,2);fillSelect(ob,0,3,2);
+function operation() {
+  const d=+od.value, kind=op.value;
+  fillSelect(oa,0,d,+oa.value);
+  const a=kind==="one"?d:+oa.value;
+  byId("op-left").hidden=kind==="one";
+  fillSelect(ob,0,kind==="+"?d-a:a,+ob.value);
+  const b=+ob.value, sum=kind==="+"?a+b:a-b;
+  byId("operate-stage").innerHTML='<p class="bar-caption">'+(kind==="+"?"紫色原有 "+a+" 份，黄色再放 "+b+" 份":"紫色留下 "+sum+" 份，斜线去掉 "+b+" 份")+'</p>'+bar(d,i=>kind==="+"?(i<a?"on":i<a+b?"extra":""):(i<sum?"on":i<a?"removed":""),"共 "+d+" 等份，结果 "+sum+" 份");
+  const output=byId("op-result");
+  output.hidden=true;
+  output.innerHTML=(kind==="one"?"1 − "+fraction(b,d)+" = ":"")+fraction(a,d)+(kind==="+"?" + ":" − ")+fraction(b,d)+" = "+fraction(sum,d)+(sum===d?" = 1":sum===0?" = 0":"");
+  byId("op-show").onclick=()=>{output.hidden=false};
+}
+[op,od,oa,ob].forEach(el=>el.onchange=operation);operation();
+
+const beads=n=>'<i class="bead" aria-hidden="true"></i>'.repeat(n);
+let groupMode="forward", hideGiven=true, groupTotal=15, groupDen=5, groupPick=2;
+function group() {
+  byId("group-forward").setAttribute("aria-pressed",String(groupMode==="forward"));
+  byId("group-back").setAttribute("aria-pressed",String(groupMode==="back"));
+  const el=byId("group-stage");
+  if(groupMode==="forward") {
+    const each=groupTotal/groupDen;
+    el.innerHTML='<div class="controls"><label>总数 <select id="group-total"><option>10</option><option>15</option><option>20</option><option>24</option><option>36</option></select> 颗</label><label>平均分 <select id="group-den"></select> 组</label><label>圈 <select id="group-pick"></select> 组</label></div><div class="group-grid" aria-label="每组 '+each+' 颗，圈 '+groupPick+' 组">'+numbers(0,groupDen-1).map(i=>'<div class="group '+(i<groupPick?"chosen":"")+'">'+beads(each)+'</div>').join("")+'</div><p class="feedback">'+groupTotal+' ÷ '+groupDen+' = '+each+'（颗／组），'+each+' × '+groupPick+' = '+each*groupPick+'（颗）。</p>';
+    byId("group-total").value=groupTotal;
+    const den=byId("group-den");
+    den.replaceChildren(...numbers(2,9).filter(d=>groupTotal%d===0 && groupTotal/d<=9).map(d=>new Option(d,d,false,d===groupDen)));
+    fillSelect(byId("group-pick"),1,groupDen,groupPick);
+    byId("group-total").onchange=e=>{groupTotal=+e.target.value;groupDen=numbers(2,9).find(d=>groupTotal%d===0&&groupTotal/d<=9);groupPick=2;group();byId("group-total").focus()};
+    den.onchange=e=>{groupDen=+e.target.value;groupPick=Math.min(groupPick,groupDen);group();byId("group-den").focus()};
+    byId("group-pick").onchange=e=>{groupPick=+e.target.value;group();byId("group-pick").focus()};
+  } else {
+    const visible=hideGiven?3:2, covered=5-visible, each=3;
+    el.innerHTML='<div class="presets"><button id="given" class="outline">切换题目</button></div><p>一共平均分成 5 组，'+(hideGiven?"盖住的占 2/5":"露出的占 2/5")+'。露出 '+visible*each+' 颗，盖住几颗？</p><div id="covered" class="group-grid"></div><button id="uncover" class="primary" aria-expanded="false">掀开遮挡</button><p id="cover-answer" class="feedback" hidden></p>';
+    const reveal=(shown)=>{
+      byId("covered").innerHTML=numbers(0,4).map(i=>i<visible||shown?'<div class="group '+(i<visible?"chosen":"")+'">'+beads(each)+'</div>':'<div class="group cover" aria-label="盖住的一组">？</div>').join("");
+      byId("uncover").textContent=shown?"再盖起来":"掀开遮挡";
+      byId("uncover").setAttribute("aria-expanded",String(shown));
+      const answer=byId("cover-answer");
+      answer.hidden=!shown;
+      answer.textContent="露出 "+visible+" 组，每组 "+visible*each+" ÷ "+visible+" = 3 颗。盖住 "+covered+" 组，是 "+3*covered+" 颗。";
+      byId("uncover").onclick=()=>reveal(!shown);
+    };
+    reveal(false);
+    byId("given").onclick=()=>{hideGiven=!hideGiven;group();byId("given").focus()};
+  }
+}
+byId("group-forward").onclick=()=>{groupMode="forward";group()};
+byId("group-back").onclick=()=>{groupMode="back";group()};
+group();
+
+const questions=[
+  ["长方形被平均分成 4 格，涂了 1 格。涂色占多少？",["1/4","1/3","4/1"],0,"一共 4 个等份，涂了 1 份。"],
+  ["圆被切成 3 块，三块大小不同。挑一块，能直接写成 1/3 吗？",["能","不能直接这样写"],1,"要先平均分，再通过块数写分数。"],
+  ["两块一样大的饼，分别取出 1/3 和 1/5。哪份大？",["1/3","1/5","一样大"],0,"只取 1 份时，切 3 份比切 5 份的每份大。"],
+  ["2/7 + 3/7 等于多少？",["5/14","5/7","1/7"],1,"2 个七分之一加 3 个七分之一，是 5 个七分之一。"],
+  ["一张纸用去 3/8，还剩几分之几？",["5/8","3/8","5 张"],0,"把 1 写成 8/8，再减去 3/8。"],
+  ["12 颗糖的 2/3 是多少颗？",["8 颗","6 颗","2 颗"],0,"12 ÷ 3 = 4，每份 4 颗。两份就是 8 颗。"],
+  ["露出的 6 颗占总数的 2/5。盖住了几颗？",["15 颗","9 颗","6 颗"],1,"露出 2 组，每组 3 颗。盖住 3 组，共 9 颗。"],
+  ["从 10 朵花中拿走 2 朵，再取剩下的 2/4。取了几朵？",["5 朵","4 朵","2 朵"],1,"先算 10 − 2 = 8。再算 8 ÷ 4 × 2 = 4。"],
+  ["分针从 12 顺时针走到 5，走了一圈的几分之几？",["5/12","5/60","1/5"],0,"钟面有 12 个大格，走了 5 个大格，也就是 25 分钟。"],
+  ["1 角是 1 元的几分之几？",["1/100","1/10","10/1"],1,"1 元 = 10 角，把 1 元平均分成 10 份，一份是 1 角。"]
+];
+let q=0, score=0;
+function quiz() {
+  const el=byId("quiz-stage");
+  if(q===questions.length) {
+    el.innerHTML='<p class="value">'+score+' / '+questions.length+'</p><p>这是第一次选择就答对的题数。</p><button id="restart" class="primary">再练一遍</button>';
+    byId("restart").onclick=()=>{q=0;score=0;quiz();el.querySelector("button").focus()};
+    return;
+  }
+  const [prompt,opts,right,why]=questions[q];
+  el.innerHTML='<p class="quiz-progress">第 '+(q+1)+' 题，共 '+questions.length+' 题</p><h3>'+prompt+'</h3><div class="options">'+opts.map((s,i)=>'<button data-option="'+i+'" aria-pressed="false">'+s+'</button>').join("")+'</div><p id="quiz-feedback" class="feedback" aria-live="polite" hidden></p><button id="next" class="primary" hidden>'+(q===questions.length-1?"看练习结果":"下一题")+'</button>';
+  let graded=false;
+  el.querySelectorAll("[data-option]").forEach(btn=>btn.onclick=()=>{
+    const correct=+btn.dataset.option===right;
+    if(!graded && correct) score++;
+    graded=true;
+    el.querySelectorAll("[data-option]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
+    const fb=byId("quiz-feedback");
+    fb.textContent=(correct?"答对了！":"正确答案是 "+opts[right]+"。")+why;
+    fb.dataset.correct=String(correct);
+    fb.hidden=false;
+    byId("next").hidden=false;
+  });
+  byId("next").onclick=()=>{q++;quiz();el.querySelector("button").focus()};
+}
+quiz();
+
+</script>
+</body></html>
