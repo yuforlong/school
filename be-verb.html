@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>be 动词小剧场</title>
+<style>
+:root{color-scheme:light;--ink:#22263e;--muted:#545a70;--paper:#fbf8ef;--line:#e3ddce;--violet:#5b3bc5;--mint:#b9edd7;--shadow:0 6px 0 #e4dece}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,summary:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #7651e8;outline-offset:4px}button:disabled{cursor:default}
+.shell{max-width:1120px;margin:auto;padding:24px clamp(16px,4vw,52px) 36px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px;font-weight:850}.brand span{display:grid;place-items:center;background:var(--mint);width:44px;height:44px;border-radius:13px;font-weight:900;font-size:22px;letter-spacing:-1px}.quiet,.primary{border-radius:13px;min-height:46px;padding:8px 17px;font-weight:780}.quiet{background:#fff;border:1px solid var(--line)}.quiet:hover,.nav:hover{border-color:var(--violet)}.primary{border:1px solid var(--violet);background:var(--violet);color:white}.primary:hover{background:#4a29b1}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-bottom:18px}.nav{border:1px solid var(--line);background:#fff;border-radius:14px;min-height:54px;padding:7px;font-weight:760}.nav[aria-current]{background:#ebe4ff;border-color:#8b71d7;color:#452a9c}.nav.done::after{content:" ✓";color:#176048}
+.layout{display:grid;grid-template-columns: minmax(260px,.82fr) minmax(0,1.18fr);gap:22px;align-items:stretch}.stage,.work{border-radius:25px;min-width:0;overflow:hidden}.stage{background:var(--stage,#dcd3ff);position:relative;min-height:440px;padding:25px;display:flex;flex-direction:column;justify-content:space-between}.stage:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.23;background-image:radial-gradient(#fff 2px,transparent 2px);background-size:23px 23px}.stage>*{z-index:1}.eyebrow{margin:0;font-size:14px;font-weight:780;letter-spacing:.06em}.scene-title{font-size:clamp(30px,4vw,48px);line-height:1.13;margin:8px 0 0;letter-spacing:-.05em}.illustration{display:flex;justify-content:center;align-items:center;min-height:215px;gap:12px;position:relative}.sticker{width:clamp(108px,14vw,150px);aspect-ratio:1;background:#fff;border:3px solid var(--ink);border-radius:32px;display:grid;place-items:center;font-size:clamp(60px,8vw,92px);box-shadow:5px 7px 0 #262039;transform:rotate(-8deg);line-height:1}.sticker+ .sticker{width:clamp(72px,9vw,99px);font-size:clamp(40px,6vw,64px);transform:rotate(10deg);background:#fff2b6;margin-top:64px}.scene-caption{margin:0;font-weight:700}
+.work{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);padding:clamp(20px,4vw,38px);display:flex;flex-direction:column;justify-content:center}.kicker{font-size:14px;font-weight:800;color:#6842b1;margin:0 0 6px}.work h2{font-size:clamp(22px,3.4vw,32px);line-height:1.26;margin:0 0 13px}.text{margin:0 0 12px;color:var(--muted)}.sentence{font-size:clamp(25px,4.5vw,42px);line-height:1.55;font-weight:840;margin:16px 0 4px;overflow-wrap:anywhere;letter-spacing:-.025em}.sentence.compact{font-size:clamp(22px,3.6vw,32px)}.sentence mark{background:#eee6ff;color:#4d2dab;border-radius:8px;padding:0 .13em}.sentence .blank{display:inline-block;min-width:2.05em;text-align:center;margin:0 .08em;vertical-align:baseline;color:var(--violet);border-bottom:3px dashed #8c74d9}.gloss{margin:0 0 17px;color:var(--muted);font-size:15px}.options{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 12px}.option{border:2px solid #dcd3f5;border-radius:13px;background:#f9f6ff;min-height:53px;min-width:82px;padding:9px 16px;font-weight:800;font-size:20px}.option:hover:not(:disabled){border-color:#7e61d4;background:#eee6ff}.option.right{background:#def4e8;border-color:#328461;color:#1d5e43}.option.wrong{background:#fff1d6;border-color:#ca8734;color:#794e19}.option[aria-pressed="true"]:not(.right):not(.wrong){border-color:#6745d1;background:#e9dfff}.feedback{color:#4c3b69;background:#f3eefb;border-radius:10px;padding:9px 12px;margin:5px 0 13px}.feedback:empty{display:none}.actions,.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.actions{align-items:center}.source{margin:12px 0 0;font-size:13px;color:#5c6171}.meters{display:flex;gap:5px;margin:0 0 16px}.meters span{height:6px;flex:1;background:#e9e3f4;border-radius:4px}.meters .passed{background:#896cd7}.meters .current{background:#583bc2}.review{padding-left:23px;margin:8px 0}.review li{padding:7px 0}.review p{margin:3px 0;font-size:15px}.tag{padding:3px 7px;border-radius:7px;font-size:13px;font-weight:700;background:#fff2cb;color:#704d13;margin-left:5px}
+@media(max-width:760px){.shell{padding-top:14px}header{margin-bottom:15px}.layout{grid-template-columns:1fr;gap:12px}.stage{padding:16px;min-height:150px;padding-right:158px;justify-content:center}.scene-title{font-size:31px}.scene-caption{font-size:13px;margin-top:8px}.illustration{position:absolute;right:14px;top:0;bottom:0;min-height:0;gap:3px}.sticker{width:67px;font-size:39px;border-radius:17px}.sticker+.sticker{width:52px;font-size:28px;border-radius:13px;margin-top:52px}.nav{font-size:13px;min-height:46px}.nav.done::after{content:""}.work{padding:18px}.option{min-width:72px}}
+.reference-panel{width:min(750px,calc(100% - 24px));max-height:calc(100% - 24px);max-height:90dvh;border:1px solid var(--line);border-radius:22px;padding:0;color:var(--ink);box-shadow:0 16px 55px #28233b4c;overscroll-behavior:contain}.reference-panel::backdrop{background:#2320368c}.reference-bar{position:sticky;top:0;z-index:1;background:#fffdf7;border-bottom:1px solid var(--line);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}.reference-bar h2{font-size:23px;margin:0}.reference-content{padding:15px 18px;display:grid;gap:12px}.note{border-radius:14px;padding:12px 15px;background:#eef5ff}.note:nth-child(2n){background:#f0f9ee}.note:nth-child(3n){background:#fff3dd}.note h3{font-size:18px;margin:0 0 4px}.note p{margin:6px 0;font-size:15px}.note table{border-collapse:collapse;width:100%;font-size:15px}.note th,.note td{padding:5px 7px;border-bottom:1px solid #9a96ae40;text-align:left;vertical-align:top}.note th b,.note mark{color:#32265e;background:#e7ddff;border-radius:5px;padding:0 3px}.rounds{display:grid;gap:10px;margin:8px 0}.round{width:100%;border:1px solid #dcd3f5;background:#f9f6ff;text-align:left;border-radius:13px;padding:12px 15px;font-weight:770;min-height:50px}.round:hover{border-color:var(--violet)}.context{background:#f0f8ed;flex:none;border-left:4px solid #56a183;border-radius:8px;padding:8px 12px;margin:5px 0;color:#2c4e40;font-size:16px}.word-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.word-row .option{min-width:0;min-height:46px;padding:6px 12px}.context:empty{display:none}
+@media(max-width:760px){nav{grid-template-columns:repeat(3,1fr)}.reference-bar{padding:10px 13px}.reference-content{padding:12px}.note{padding:9px}.note th,.note td{padding:5px 4px}}
+@media(max-width:360px){.shell{padding-inline:10px}nav{gap:4px}.stage{padding-right:135px}}
+@media(prefers-reduced-motion:no-preference){.sticker{transition:transform .2s}.sticker:hover{transform:rotate(0)}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div class="brand"><span lang="en" aria-hidden="true">be</span>be 动词小剧场</div><button class="quiet" id="reference" type="button" aria-haspopup="dialog" aria-controls="study">看小抄</button></header>
+<nav id="nav" aria-label="学习场景"></nav>
+<main class="layout">
+  <aside class="stage" id="stage" aria-label="当前场景">
+    <div><p class="eyebrow" id="unit"></p><h1 class="scene-title" id="scene-title"></h1></div>
+    <div class="illustration" aria-hidden="true"><span class="sticker" id="icon"></span><span class="sticker" id="mini"></span></div>
+    <p class="scene-caption" id="caption"></p>
+  </aside>
+  <section class="work" id="work" aria-labelledby="work-title"></section>
+</main>
+<dialog class="reference-panel" id="study" aria-labelledby="reference-title">
+<div class="reference-bar"><h2 id="reference-title">be 动词小抄</h2><button type="button" class="quiet" id="close-study">关闭</button></div>
+<div class="reference-content">
+<section class="note"><h3>先看主语，选 am、is、are</h3>
+<table><thead><tr><th scope="col">谁或什么</th><th scope="col">选哪个</th><th scope="col">例句</th></tr></thead><tbody>
+<tr><td lang="en">I</td><td lang="en"><b>am</b></td><td lang="en">I <mark>am</mark> a student.</td></tr>
+<tr><td lang="en">he / she / it</td><td lang="en"><b>is</b></td><td lang="en">She <mark>is</mark> tall.</td></tr>
+<tr><td lang="en">you / we / they</td><td lang="en"><b>are</b></td><td lang="en">We <mark>are</mark> friends.</td></tr>
+<tr><td>一个人或一件东西</td><td lang="en"><b>is</b></td><td lang="en">The cat <mark>is</mark> cute.</td></tr>
+<tr><td>两人以上或多件东西</td><td lang="en"><b>are</b></td><td lang="en">Tom and Jack <mark>are</mark> friends.</td></tr>
+</tbody></table>
+<p>对一个人说「你」，对几个人说「你们」，都用 <b lang="en">you are</b>。<span lang="en">I am happy.</span> 的意思是「我很开心」。</p></section>
+<section class="note"><h3>同一句话，变三种说法</h3>
+<table><tbody>
+<tr><th scope="row">肯定句</th><td lang="en">She <mark>is</mark> happy.</td><td>be 跟在主语后面</td></tr>
+<tr><th scope="row">否定句</th><td lang="en">She is <mark>not</mark> happy.</td><td>在 be 后加 not</td></tr>
+<tr><th scope="row">一般疑问句</th><td lang="en"><mark>Is</mark> she happy?</td><td>be 移到最前，大写，句尾加问号</td></tr>
+</tbody></table><p lang="en">I am right. → <b>Am</b> I right?　They are happy. → <b>Are</b> they happy?</p></section>
+<section class="note"><h3>Yes 和 No 都会答</h3>
+<table><thead><tr><th scope="col">怎么问</th><th scope="col">肯定</th><th scope="col">否定</th></tr></thead><tbody lang="en">
+<tr><td>Am I right?</td><td>Yes, you are.</td><td>No, you aren’t.</td></tr>
+<tr><td>Are you Andy?</td><td>Yes, I am.</td><td>No, I’m not.</td></tr>
+<tr><td>Is this your pen?</td><td>Yes, it is.</td><td>No, it isn’t.</td></tr>
+<tr><td>Are these your pens?</td><td>Yes, they are.</td><td>No, they aren’t.</td></tr>
+</tbody></table><p>先看事实，再选 Yes 或 No。还要想是谁在回答，例如别人问 <span lang="en">you</span>，你回答自己时用 <span lang="en">I</span>。</p></section>
+<section class="note"><h3>认识缩写，别混淆</h3>
+<p lang="en">I am → I’m　He is → He’s　She is → She’s　It is → It’s<br>You are → You’re　We are → We’re　They are → They’re</p>
+<p lang="en">is not → isn’t　are not → aren’t　I am not → I’m not</p>
+<p><b lang="en">It’s</b> 是 <span lang="en">It is</span>，<b lang="en">its</b> 是「它的」。<span lang="en">It’s a cat. Its eyes are big.</span></p>
+<p><b lang="en">They’re</b> 是 <span lang="en">They are</span>，<b lang="en">their</b> 是「他们的」。<span lang="en">They’re my friends. Their bags are new.</span></p></section>
+<section class="note"><h3>改错时，看整个主语</h3>
+<p lang="en">I is happy. → I <b>am</b> happy.<br>You is my friend. → You <b>are</b> my friend.<br>They is happy. → They <b>are</b> happy.<br>Tom and Mary is friends. → Tom and Mary <b>are</b> friends.</p>
+<p>例句与测验参考《典中点》三年级英语上册（R·精通版）和上传的知识图卡。资料页码按 PDF 顺序计数。</p></section>
+</div></dialog>
+</div>
+<script>
+'use strict';
+
+const forms = ['am', 'is', 'are'];
+const blanks = '___';
+const lesson = (title, sentence, chinese, tip, options, answer, explanation, source) =>
+  ({title, sentence, chinese, tip, options, answer, explanation, source});
+const answersFor = item => Array.isArray(item.answer) ? item.answer : [item.answer];
+const accepts = (item, pick) => answersFor(item).includes(pick);
+const card = '参考图卡 · 改编练习';
+const quizItem = (title, sentence, context, options, answer, explanation, source = card) =>
+  lesson(title, sentence, context, '', options, answer, explanation, source);
+const book = (page, kind = '资料例句') => kind + ' · PDF 第 ' + page + ' 页';
+const lessons = [
+  {
+    name:'认识我', unit:'Unit 1 · Greetings', title:'认识新朋友', color:'#ded4ff',
+    icons:['👋','💬'], caption:'打个招呼，再报上名字。',
+    steps:[
+      lesson('点一下，展开缩写', 'Hello! |I’m| Miss Wu.', '你好！我是吴老师。', 'I’m 是口语里常见的缩写。', ['展开 I’m'], '展开 I’m', 'I’m = I am。用 I 说自己，后面搭配 am。', book(7)),
+      lesson('哪个词跟 I 搭配？', '|I| ___ Andy.', '我是安迪。', 'I 是「我」。', forms, 'am', '看到 I，就选 am。读一读 I am Andy.', book(47)),
+      lesson('同样在介绍自己，谁在 is 前面？', '|My name| ___ Lisa Miller.', '我叫莉萨·米勒。', 'My name 是「我的名字」。整句话在说名字。', forms, 'is', 'My name 说的是一个名字，所以用 is。也可以直接说 I’m Lisa Miller.', book(7))
+    ]
+  },
+  {
+    name:'猜玩具', unit:'Unit 3 · Toys', title:'打开玩具盒', color:'#ffdfac',
+    icons:['🧸','🪁'], caption:'指一指，这是什么？',
+    steps:[
+      lesson('点一下，展开两个缩写', '|What’s| this? — |It’s| a doll.', '这是什么？——这是一个玩偶。', '先看问句，再看回答。', ['展开缩写'], '展开缩写', 'What’s = What is。It’s = It is。用 this 指眼前的玩偶，用 it 接着说它。', book(28)),
+      lesson('指着眼前的玩偶说一句', '|This| ___ my doll.', '这是我的玩偶。', 'This 在这里指眼前的一件玩具。', forms, 'is', 'This 和 is 搭配。This is my doll.', book(30)),
+      lesson('继续说这只熊猫玩具', 'She has a toy panda. ___ is big.', '她有一只熊猫玩具。它很大。', '后一句在说熊猫玩具。', ['She','It','Panda'], 'It', '用 It 接着说刚提到的玩具。It is big. 也可以说 It’s big.', book(35, '资料选题'))
+    ]
+  },
+  {
+    name:'交朋友', unit:'Unit 4 · Friends', title:'朋友合影', color:'#c5eddd',
+    icons:['🤝','📸'], caption:'说一个朋友，也说一群朋友。',
+    steps:[
+      lesson('说说照片里的她', '|She| ___ tall.', '她个子高。', 'She 指一个女孩或女性。', forms, 'is', 'She 和 is 搭配。She is tall. 这里中文直接说「她个子高」。', book(40)),
+      lesson('从一只猫换成两只猫', '|The cats| ___ cute.', '这些猫很可爱。', 'The cat 是一只猫，The cats 是多只猫。这里有几个？', forms, 'are', 'The cat is cute. → The cats are cute. 主语从一个变成多个，is 也要换成 are。', card),
+      lesson('把两位朋友一起介绍', '|Lisa and Harry| ___ good friends.', '莉萨和哈里是好朋友。', 'and 是「和」。这里一共有几个人？', forms, 'are', 'Lisa 和 Harry 是两个人，可以用 They 来指他们，所以选 are。', book(47)),
+      {title:'换个说话对象再试试', switcher:true},
+      lesson('把自己和朋友一起介绍', '|We| ___ good friends.', '我们是好朋友。', 'We 是「我们」，也包括说话的人。', forms, 'are', 'We 和 are 搭配。We are good friends.', book(44, '资料选题 · 聚焦 be 动词'))
+    ]
+  },
+  {
+    name:'问一问', unit:'Toys & Friends · 加练', title:'把句子变一变', color:'#f8d4dc',
+    icons:['💬','❔'], caption:'动一动词的位置，试试问和答。',
+    steps:[
+      {title:'点出 be，把它移到句首', question:['I','am','right','我说得对。','我说得对吗？']},
+      {title:'点出 be，把它移到句首', question:['She','is','your sister','她是你的姐妹。','她是你的姐妹吗？']},
+      {title:'点出 be，把它移到句首', question:['They','are','good friends','他们是好朋友。','他们是好朋友吗？']},
+      lesson('给问句选一个开头', '___ |these pens| new?', '这些钢笔是新的吗？', 'these pens 指多支笔。', ['Am','Is','Are'], 'Are', 'these pens 是复数，问句用 Are 开头。', card),
+      lesson('问的是拼图，怎么回答？', 'Is this your jigsaw? — Yes, ___ is.', '这是你的拼图吗？——是的。', '回答时，用哪个词指刚问到的拼图？', ['this','that','it'], 'it', '问句用 this 指拼图，回答用 it 接着说。Yes, it is.', book(35, '资料选题')),
+      {title:'加一个词，变成否定', transform:'negative'},
+      {
+        ...lesson('别人问 you，你怎么答？', 'Are you Andy? — ___', '你是安迪吗？', '对方问的是你，你说自己要用 I。', ['Yes, you are.','No, I’m not.','Yes, I am.'], 'No, I’m not.', '你叫 Lisa，所以用 No。别人问 you，你回答自己要用 I。', card),
+        context:'你扮演 Lisa。'
+      },
+      lesson('有情境，再选 Yes 或 No', 'Are they good friends? — ___', '他们是好朋友吗？', '情境里说他们是好朋友。', ['Yes, they are.','No, they aren’t.','Yes, we are.'], 'Yes, they are.', '情境里他们确实是朋友，所以用 Yes。问 they，回答也用 they。', book(80,'资料改编 · 保留阅读线索'))
+    ]
+  },
+  {
+    name:'改错与缩写',unit:'知识图卡 · 加练',title:'句子修理铺',color:'#fff0b6',
+    icons:['🔍','✏️'],caption:'找一找哪里要改，再把句子读出来。',
+    steps:[
+      lesson('把 is 改成合适的词', '|You| is my friend.', '你是我的朋友。', '不管 you 指一个人还是几个人，都配同一个词。', forms,'are','You are my friend. 就算只对一个朋友说，也用 are。',card),
+      lesson('两个人的名字连在一起', '|Tom and Mary| is friends.', '汤姆和玛丽是朋友。', '看完整主语 Tom and Mary。', forms,'are','Tom and Mary are friends. 两个人一起做主语，用 are。',card),
+      lesson('给否定句选一个缩写', 'I am not happy. → ___ happy.', '我不开心。', '可以把 I am 合成 I’m，再把 not 留在后面。', ['I’m not','I amn’t','I isn’t'],'I’m not','I am not 可以写成 I’m not。',card),
+      lesson('哪个词等于 It is？', '___ a cat.', '它是一只猫。', '试着把缩写展开。', ['Its','It’s'],'It’s','It’s = It is。Its 表示「它的」，比如 Its eyes are big.',card),
+      lesson('这里要说「他们的书包」', '___ bags are new.', '他们的书包是新的。', '句子里已经有 are，空格要说明书包是谁的。', ['They’re','Their'],'Their','Their 表示「他们的」。They’re 是 They are 的缩写。',card)
+    ]
+  }
+];
+lessons[3].steps.at(-1).context = '情境：他们经常一起玩，是好朋友。';
+lessons[4].steps[0].correction = 'You are my friend.';
+lessons[4].steps[1].correction = 'Tom and Mary are friends.';
+
+const switches = [
+  ['I','我','am','🙋','💬'],
+  ['You','你','are','🫵','🙂'],
+  ['You','你们','are','🫵','👫'],
+  ['He','他','is','👦','🙂'],
+  ['They','他们','are','👫','🙂']
+];
+const quiz = [
+  lesson('选一个合适的词', '|I| ___ Andy.', '我是安迪。', '', ['am','is'], 'am', 'I 和 am 搭配。', book(47, '资料选题 · 节选')),
+  lesson('选一个合适的词', '|It| ___ so cute.', '它真可爱。这里的 It 指熊猫萌兰。', '', ['are','is'], 'is', 'It 在说一只熊猫，和 is 搭配。', book(47, '资料选题 · 节选')),
+  lesson('选一个合适的词', '|Lisa and Harry| ___ good friends.', '莉萨和哈里是好朋友。', '', ['is','are'], 'are', '两个人可以用 They 来指，应该用 are。', book(47, '资料原题')),
+  lesson('给空格选一个词', '|His name| ___ Henry.', '他的名字叫亨利。', '', ['are','is'], 'is', '这里说的是一个名字，His name 后用 is。', book(44, '资料选题 · 节选')),
+  lesson('给空格选一个词', '|We| ___ good friends.', '我们是好朋友。', '', ['is','are'], 'are', 'We 和 are 搭配。', book(44, '资料选题 · 聚焦 be 动词')),
+  lesson('给回答选一个词', 'Is this your jigsaw? — Yes, ___ is.', '这是你的拼图吗？——是的。', '', ['this','that','it'], 'it', '问句用 this 指着拼图，回答用 it 接着说。', book(35, '资料原题')),
+  lesson('选出合适的问句和回答', 'What ___ this? — ___ is a toy bus.', '这是什么？——是一辆玩具公交车。', '', ['is；It','/；It','is；He'], 'is；It', 'What is this? 问「这是什么」。回答用 It is 来介绍玩具。', book(47, '资料原题')),
+  quizItem('给多只小狗选一个词', 'The dogs ___ cute.', '这些小狗很可爱。', forms,'are','The dogs 是复数，选 are。')
+];
+const questionQuiz = [
+  quizItem('选一个词放句首','___ I right?','我说得对吗？',['Am','Is','Are'],'Am','I 和 am 搭配，放在句首写 Am。'),
+  quizItem('选一个词放句首','___ she your sister?','她是你的姐妹吗？',['Is','Am','Are'],'Is','she 和 is 搭配，问句写 Is she …?'),
+  quizItem('选一个词放句首','___ these your pens?','这些是你的钢笔吗？',['Is','Are','Am'],'Are','these 指多样东西，用 Are 开头。'),
+  quizItem('把这句话变成问句','They are happy.','问一问：他们开心吗？',['They are happy?','Are they happy?','Is they happy?'],'Are they happy?','把 are 移到句首，写成 Are，they 的首字母变小写，句尾加问号。'),
+  quizItem('换成你来回答','Are you Andy?','情境：你叫 Andy。',['Yes, you are.','No, I’m not.','Yes, I am.'],'Yes, I am.','对方问 you，你说自己要用 I，I 和 am 搭配。'),
+  quizItem('看情境，选短答','Is this your pen?','情境：这是莉萨的笔。',['No, it isn’t.','Yes, it is.','No, this is.'],'No, it isn’t.','这支笔是莉萨的，所以用 No。回答时用 it 指这支笔。'),
+  quizItem('Yes 或 No 都可以，选一个语法正确的短答','Are they good friends?','这里练短答格式。',['Yes, they are.','No, they aren’t.','Yes, we are.'],['Yes, they are.','No, they aren’t.'],'两个短答都正确。具体说 Yes 还是 No，要看他们是不是好朋友。',book(80,'资料改编 · 练短答格式')),
+  quizItem('看情境，选短答','Am I right?','情境：对方的答案对了。',['Yes, I am.','No, you aren’t.','Yes, you are.'],'Yes, you are.','问的人用 I，回答的人对着他说 you。句意是「对，你说得对」。')
+];
+const correctionQuiz = [
+  quizItem('给句子补一个词','I am ___ tired.','我不累。',['is','not','are'],'not','在 am 后加 not，I am not tired.'),
+  quizItem('选出否定句的缩写','He is not tall. → He ___ tall.','他个子不高。',['aren’t','isn’t','am not'],'isn’t','is not 可以缩写成 isn’t。'),
+  quizItem('选出否定句的缩写','We are not late. → We ___ late.','我们没有迟到。',['isn’t','are','aren’t'],'aren’t','are not 可以缩写成 aren’t。'),
+  quizItem('选一个词，改掉 are','She are my sister.','她是我的姐妹。',forms,'is','She 和 is 搭配。完整句子是 She is my sister.'),
+  quizItem('选一个词，改掉 is','We is happy.','我们很开心。',forms,'are','We 和 are 搭配。完整句子是 We are happy.'),
+  quizItem('选一个词，改掉 is','I is eight years old.','我八岁。',forms,'am','I 和 am 搭配。完整句子是 I am eight years old.'),
+  quizItem('选出 It is 的缩写','___ a cat.','它是一只猫。',['Its','It’s'],'It’s','It’s = It is。Its 意思是「它的」。'),
+  quizItem('选对词，读一读','___ my friends.','他们是我的朋友。',['They’re','Their'],'They’re','They’re = They are。Their 意思是「他们的」。')
+];
+const rounds = [
+  {name:'基础选词', questions:quiz},
+  {name:'句首提问与短答', questions:questionQuiz},
+  {name:'否定、缩写与改错', questions:correctionQuiz}
+];
+
+const ui = Object.fromEntries(['nav','stage','unit','scene-title','icon','mini','caption','work','study','reference','close-study']
+  .map(id => [id, document.getElementById(id)]));
+const quizIndex = lessons.length;
+const practice = {name:'小测验',unit:'资料练习精选',title:'小小答题台',color:'#d5e7ff',icons:['📝','⭐'],caption:'做完一起看答案和讲解。'};
+const progress = lessons.map(() => ({step:0, wrong:[], complete:false, solved:false, triedSwitches:[]}));
+let current = 0;
+let round = null;
+let quizStep = 0;
+let quizChoice = null;
+let results = [];
+let switched = 0;
+
+function button(label, className, action, options = {}) {
+  const element = document.createElement('button');
+  element.type = 'button';
+  element.className = className;
+  element.textContent = label;
+  if (options.lang) element.lang = options.lang;
+  if (options.pressed !== undefined) element.setAttribute('aria-pressed', options.pressed);
+  if (options.current) element.setAttribute('aria-current', 'step');
+  element.disabled = Boolean(options.disabled);
+  element.addEventListener('click', action);
+  return element;
+}
+
+function add(tag, className, content, target = ui.work) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (content) element.textContent = content;
+  target.append(element);
+  return element;
+}
+
+function renderSentence(text, answer, {compact = false, hideClue = false} = {}) {
+  const sentence = add('p', compact ? 'sentence compact' : 'sentence');
+  sentence.lang = 'en';
+  const parts = text.split(/(\|[^|]+\||___)/);
+  const answers = answer?.split('；') ?? [];
+  let index = 0;
+  for (const part of parts) {
+    if (part === blanks) {
+      const word = answers[index++];
+      const slot = add('span', word ? '' : 'blank', word || '…', sentence);
+      if (!word) slot.setAttribute('aria-label','blank');
+    } else if (part.startsWith('|') && !hideClue) {
+      add('mark','',part.slice(1,-1),sentence);
+    } else {
+      sentence.append(document.createTextNode(part.replaceAll('|','')));
+    }
+  }
+  return sentence;
+}
+
+function renderHeader(scene) {
+  const names = [...lessons, practice];
+  ui.nav.replaceChildren(...names.map(({name}, index) =>
+    button(name, 'nav' + (progress[index]?.complete ? ' done' : ''), () => {
+      current = index;
+      render(true);
+    }, {current:current === index})));
+  ui.stage.style.setProperty('--stage', scene.color);
+  ui.unit.textContent = scene.unit;
+  ui['scene-title'].textContent = scene.title;
+  ui.icon.textContent = scene.icons[0];
+  ui.mini.textContent = scene.icons[1];
+  ui.caption.textContent = scene.caption;
+}
+
+function heading(title, step, size) {
+  if (size) {
+    const meter = add('div','meters');
+    meter.setAttribute('aria-hidden','true');
+    for (let point = 0; point < size; point++) {
+      add('span',point === step ? 'current' : point < step ? 'passed' : '', '',meter);
+    }
+    add('p','kicker', `第 ${step + 1} 步 / 共 ${size} 步`);
+  }
+  const titleElement = add('h2','',title);
+  titleElement.id = 'work-title';
+  titleElement.tabIndex = -1;
+}
+
+function feedbackArea(message = '') {
+  const feedback = add('p','feedback',message);
+  feedback.setAttribute('role','status');
+  feedback.setAttribute('aria-live','polite');
+  return feedback;
+}
+
+function setMessage(message) {
+  ui.work.querySelector('.feedback').textContent = message;
+}
+
+function advanceLesson() {
+  const state = progress[current];
+  state.step++;
+  state.wrong = [];
+  state.solved = false;
+  state.triedSwitches = [];
+  switched = 0;
+  if (state.step === lessons[current].steps.length) state.complete = true;
+  render(true);
+}
+
+function addLessonNext(actions, solved) {
+  const state = progress[current];
+  const last = state.step + 1 === lessons[current].steps.length;
+  const next = button(last ? '完成这一幕' : '下一步','primary',advanceLesson);
+  next.hidden = !solved;
+  actions.append(next);
+  return next;
+}
+
+function renderLessonQuestion(item, state) {
+  const reveal = item.options.length === 1;
+  const expanded = state.solved && reveal;
+  const text = expanded ? item.sentence.replaceAll('I’m','I am').replaceAll('What’s','What is').replaceAll('It’s','It is') : item.sentence;
+  const answer = state.solved && item.sentence.includes(blanks) ? item.answer : null;
+  if (item.context) add('p','context',item.context);
+  renderSentence(state.solved && item.correction ? item.correction : text, answer);
+  add('p','gloss',item.chinese);
+  const options = add('div','options');
+  const controls = item.options.map(option => {
+    const classes = 'option' + (state.solved && accepts(item, option) ? ' right' : state.wrong.includes(option) ? ' wrong' : '');
+    return button(option,classes,() => {
+      if (!accepts(item, option)) {
+        if (!state.wrong.includes(option)) state.wrong.push(option);
+        controls[item.options.indexOf(option)].classList.add('wrong');
+        setMessage('再试一次。' + item.tip);
+        return;
+      }
+      state.solved = true;
+      render();
+      ui.work.querySelector('.primary').focus();
+    },{lang:reveal ? 'zh-CN' : 'en',disabled:state.solved});
+  });
+  options.append(...controls);
+  feedbackArea(state.solved ? item.explanation : '');
+  const actions = add('div','actions');
+  if (!state.solved && !reveal) actions.append(button('给我提示','quiet',() => setMessage(item.tip)));
+  addLessonNext(actions,state.solved);
+  add('p','source',item.source);
+}
+
+function renderSwitch(state) {
+  const [subject, chinese, answer] = switches[switched];
+  const tabs = add('div','tabs');
+  const select = index => {
+    switched = index;
+    render();
+    ui.work.querySelectorAll('.tabs button')[index].focus();
+  };
+  switches.forEach((choice,index) => tabs.append(button(choice[1],'quiet',() => select(index),{pressed:index === switched})));
+  const done = state.triedSwitches.includes(switched);
+  renderSentence(`|${subject}| ___ happy.`,done ? answer : null);
+  add('p','gloss',chinese + '很开心。试对任意三个对象，就能继续。');
+  const options = add('div','options');
+  const controls = forms.map(form => button(form,'option' + (done && form === answer ? ' right' : ''),() => {
+    if (form !== answer) {
+      controls[forms.indexOf(form)].classList.add('wrong');
+      setMessage('先看紫色的词，再想它和哪个词搭配。可以打开小抄。');
+      return;
+    }
+    state.triedSwitches.push(switched);
+    render();
+    const nextChoice = switches.findIndex((_,index) => !state.triedSwitches.includes(index));
+    const destination = state.triedSwitches.length >= 3 ? ui.work.querySelector('.primary') : ui.work.querySelectorAll('.tabs button')[nextChoice];
+    destination.focus();
+  },{lang:'en',disabled:done}));
+  options.append(...controls);
+  const explanation = subject === 'You' ? '对一个人或几个人说 you，都用 are。' : subject + ' 和 ' + answer + ' 搭配。';
+  feedbackArea(done ? explanation + ' 已完成 ' + state.triedSwitches.length + ' 种。' : '');
+  addLessonNext(add('div','actions'),state.triedSwitches.length >= 3);
+  add('p','source','补充互动 · 用同一个 happy 练习换主语');
+}
+
+function renderMove(item,state) {
+  const [subject, be, rest, statement, question] = item.question;
+  const opening = be[0].toUpperCase() + be.slice(1);
+  const lowerSubject = subject === 'I' ? subject : subject.toLowerCase();
+  if (state.solved) {
+    renderSentence(`|${opening}| ${lowerSubject} ${rest}?`);
+  } else {
+    const tray = add('div','word-row');
+    tray.lang = 'en';
+    for (const word of [subject,be,rest + '.']) {
+      tray.append(button(word, 'option', () => {
+        if (word !== be) {
+          setMessage('再找找。要移动的词是 am、is、are 中的一个。');
+          return;
+        }
+        state.solved = true;
+        render();
+        ui.work.querySelector('.primary').focus();
+      },{lang:'en'}));
+    }
+  }
+  add('p','gloss',state.solved ? question : statement);
+  feedbackArea(state.solved ? be + ' 搬到最前面，写成 ' + opening + '，句尾换成问号。' + (subject === 'I' ? ' I 始终大写。' : ' 原来在句首的 ' + subject + ' 改为小写。') : '');
+  addLessonNext(add('div','actions'),state.solved);
+  add('p','source','参考图卡 · 点词块变问句');
+}
+
+function renderTransform(item,state) {
+  renderSentence(state.solved ? 'It is |not| big.' : 'It |is| big.');
+  add('p','gloss',state.solved ? '它不大。' : '它很大。');
+  feedbackArea(state.solved ? '在 is 后面加上 not。It is not big. 也可以说 It isn’t big.' : '');
+  const actions = add('div','actions');
+  if (!state.solved) actions.append(button('在 is 后加 not','option',() => {
+    state.solved = true;
+    render();
+    ui.work.querySelector('.primary').focus();
+  }));
+  addLessonNext(actions,state.solved);
+  add('p','source','补充互动 · 练习课内句型的变形');
+}
+
+function renderLesson() {
+  const scene = lessons[current];
+  const state = progress[current];
+  if (state.complete) {
+    heading('这一幕完成了');
+    add('p','text',[
+      '试着用 I am 或 I’m 介绍自己，再问家人一句 What’s your name?',
+      '找一样身边的东西，让家人问 What’s this? 你用 It’s … 来回答。',
+      '看看合影。先说说一个人，再试着用 We are good friends. 介绍你和朋友。',
+      '拿一个玩具问家人 Is this your toy? 轮流问一问、答一答。',
+      '试着把 They’re my friends. 写成完整形式，再说一遍。'
+    ][current]);
+    const actions = add('div','actions');
+    actions.append(button(current === lessons.length - 1 ? '去做小测验' : '进入下一幕','primary',() => {
+      current++;
+      render(true);
+    }),button('再学一次','quiet',() => {
+      Object.assign(state,{step:0,wrong:[],complete:false,solved:false,triedSwitches:[]});
+      switched = 0;
+      render(true);
+    }));
+    return;
+  }
+  const item = scene.steps[state.step];
+  heading(item.title,state.step,scene.steps.length);
+  if (item.switcher) renderSwitch(state);
+  else if (item.question) renderMove(item,state);
+  else if (item.transform) renderTransform(item,state);
+  else renderLessonQuestion(item,state);
+}
+
+function selectRound(selection) {
+  round = selection;
+  quizStep = 0;
+  quizChoice = null;
+  results = [];
+  render(true);
+}
+
+function renderReview() {
+  const correct = results.filter(({item,pick}) => accepts(item,pick)).length;
+  heading(`${round.questions.length} 道题，答对 ${correct} 道`);
+  add('p','text',correct === round.questions.length ? '全部答对了！看看每道题的理由。' : '回头看看标着「再练」的题。');
+  const list = add('ol','review');
+  for (const {item,pick} of results) {
+    const row = add('li','','',list);
+    add('p','',item.title,row);
+    if (item.chinese) add('p','context',item.chinese,row);
+    const sentence = add('strong','',item.sentence.replaceAll('|',''),row);
+    sentence.lang = 'en';
+    if (!accepts(item,pick)) add('span','tag','再练',row);
+    const answers = answersFor(item);
+    const label = answers.length > 1 ? '可接受的答案' : '正确答案';
+    add('p','',`你的选择 ${pick} · ${label} ${answers.join(' / ')}`,row);
+    add('p','',item.explanation,row);
+    add('p','source',item.source,row);
+  }
+  add('div','actions').append(
+    button('再测这一组','primary',() => selectRound(round)),
+    button('选其他题组','quiet',() => selectRound(null))
+  );
+}
+
+function renderQuiz() {
+  if (!round) {
+    heading('选一组来练');
+    add('p','text','每组 8 题，可以分开做。交卷后看得分和每题解析。');
+    const choices = add('div','rounds');
+    rounds.forEach(selection => choices.append(button(selection.name,'round',() => selectRound(selection))));
+    return;
+  }
+  if (quizStep === round.questions.length) {
+    renderReview();
+    return;
+  }
+  const item = round.questions[quizStep];
+  heading(item.title,quizStep,round.questions.length);
+  renderSentence(item.sentence,null,{compact:item.sentence.length > 41,hideClue:true});
+  add('p','context',item.chinese);
+  const options = add('div','options');
+  const choices = item.options.map(option => button(option,'option',() => {
+    quizChoice = option;
+    choices.forEach(choice => choice.setAttribute('aria-pressed',choice.textContent === option));
+    next.disabled = false;
+  },{lang:'en',pressed:quizChoice === option}));
+  options.append(...choices);
+  const next = button(quizStep === round.questions.length - 1 ? '交卷看结果' : '下一题','primary',() => {
+    results.push({item,pick:quizChoice});
+    quizStep++;
+    quizChoice = null;
+    render(true);
+  },{disabled:quizChoice === null});
+  add('div','actions').append(next);
+  add('p','source',item.source);
+}
+
+function render(focus = false) {
+  const scene = current === quizIndex ? practice : lessons[current];
+  const state = progress[current];
+  const isSwitch = scene.steps?.[state.step]?.switcher;
+  renderHeader(isSwitch ? {...scene,icons:switches[switched].slice(3)} : scene);
+  ui.work.replaceChildren();
+  if (current === quizIndex) renderQuiz();
+  else renderLesson();
+  if (focus) document.getElementById('work-title').focus();
+}
+
+ui.reference.addEventListener('click',() => {
+  if (!ui.study.open) ui.study.showModal();
+  ui['close-study'].focus();
+});
+ui['close-study'].addEventListener('click',() => ui.study.close());
+ui.study.addEventListener('close',() => ui.reference.focus());
+
+render();
+</script>
+</body>
+</html>
